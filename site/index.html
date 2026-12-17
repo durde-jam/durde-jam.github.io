@@ -1,674 +1,902 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="دُردِ جام — مجله خبری هفتگی؛ هضم و تحلیل اخبار بین‌المللی">
-    <title>دُردِ جام — مجله خبری هفتگی</title>
-    <link rel="stylesheet" href="/assets/css/typography.css">
-    <style>
-        /* ─── Foundation ──────────────────────────────────────────── */
-        :root {
-            --surface: #f4eddf;
-            --surface-card: #faf6ee;
-            --ink: #1a1a1a;
-            --ink-soft: #4a4a4a;
-            --ink-muted: #7a7a7a;
-            --accent: #2d5016;
-            --accent-gold: #b8860b;
-            --rule: #d4c9b5;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08);
-            --max-width: 960px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'IRANYekanFN', 'Tahoma', sans-serif;
-            background: var(--surface);
-            color: var(--ink);
-            line-height: 1.7;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* ─── Header ──────────────────────────────────────────────── */
-        .site-header {
-            background: var(--surface-card);
-            border-bottom: 1px solid var(--rule);
-            padding: 2rem 1.5rem;
-            text-align: center;
-        }
-
-        .site-header__masthead {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: -0.02em;
-            margin-bottom: 0.25rem;
-        }
-
-        .site-header__tagline {
-            font-size: 1rem;
-            color: var(--ink-soft);
-            font-weight: 400;
-        }
-
-        .site-header__tagline span {
-            color: var(--accent-gold);
-            font-weight: 600;
-        }
-
-        /* ─── Main ────────────────────────────────────────────────── */
-        .site-main {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
-        /* ─── Intro ───────────────────────────────────────────────── */
-        .intro {
-            background: var(--surface-card);
-            border-radius: 8px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 2.5rem;
-            box-shadow: var(--shadow);
-            border-right: 4px solid var(--accent);
-        }
-
-        .intro__title {
-            font-size: 1.15rem;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .intro__details {
-            border-bottom: 1px solid var(--rule);
-            margin-bottom: 2rem;
-        }
-
-        .intro__details > summary {
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            user-select: none;
-        }
-
-        .intro__details > summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .intro__details > summary::after {
-            content: "+";
-            font-size: 1.4rem;
-            font-weight: 400;
-            color: var(--accent-gold);
-            margin-right: 1rem;
-        }
-
-        .intro__details[open] > summary::after {
-            content: "−";
-        }
-
-        .intro__details > .intro__body {
-            padding-bottom: 1.5rem;
-        }
-
-        .intro__body {
-            color: var(--ink-soft);
-            font-size: 0.95rem;
-            line-height: 1.9;
-        }
-
-        .intro__body p {
-            margin-bottom: 1rem;
-        }
-
-        .intro__body h3 {
-            color: var(--accent);
-            font-size: 1.05rem;
-            font-weight: 600;
-            margin: 2rem 0 0.75rem;
-        }
-
-        .intro__body blockquote {
-            margin: 1.5rem 0;
-            padding: 0.75rem 1.25rem;
-            border-right: 3px solid var(--accent-gold);
-            background: var(--surface);
-            color: var(--ink);
-            font-size: 1.05rem;
-            font-weight: 500;
-        }
-
-        .intro__body p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* ─── Latest edition ──────────────────────────────────────── */
-        .latest {
-            margin-bottom: 3rem;
-        }
-
-        .latest__label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent-gold);
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            border-bottom: 2px solid var(--accent-gold);
-            padding-bottom: 0.25rem;
-            display: inline-block;
-        }
-
-        .latest__card {
-            background: var(--surface-card);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .latest__card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-        }
-
-        .latest__card-body {
-            padding: 2rem;
-        }
-
-        .latest__issue-number {
-            font-size: 0.85rem;
-            color: var(--ink-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .latest__title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.4;
-            margin-bottom: 0.75rem;
-        }
-
-        .latest__summary {
-            color: var(--ink-soft);
-            font-size: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .latest__meta {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 1.25rem;
-            font-size: 0.85rem;
-            color: var(--ink-muted);
-        }
-
-        .latest__date {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .latest__actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.6rem 1.25rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.15s ease, color 0.15s ease;
-            border: 1px solid transparent;
-        }
-
-        .btn--primary {
-            background: var(--accent);
-            color: var(--surface-card);
-        }
-
-        .btn--primary:hover {
-            background: #1f3a0f;
-        }
-
-        .btn--secondary {
-            background: transparent;
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .btn--secondary:hover {
-            background: var(--accent);
-            color: var(--surface-card);
-        }
-
-        /* ─── Archive ─────────────────────────────────────────────── */
-        .archive__label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent-gold);
-            font-weight: 600;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--accent-gold);
-            padding-bottom: 0.25rem;
-            display: inline-block;
-        }
-
-        .archive__list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-
-        .archive__item {
-            background: var(--surface-card);
-            border-radius: 6px;
-            padding: 1.25rem;
-            box-shadow: var(--shadow);
-            transition: transform 0.15s ease;
-        }
-
-        .archive__item:hover {
-            transform: translateY(-1px);
-        }
-
-        .archive__item-number {
-            font-size: 0.8rem;
-            color: var(--ink-muted);
-            margin-bottom: 0.25rem;
-        }
-
-        .archive__item-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
-            line-height: 1.4;
-        }
-
-        .archive__item-title a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .archive__item-title a:hover {
-            color: var(--accent);
-        }
-
-        .archive__item-date {
-            font-size: 0.8rem;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        /* ─── Footer ──────────────────────────────────────────────── */
-        .site-footer {
-            border-top: 1px solid var(--rule);
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: var(--ink-muted);
-            font-size: 0.85rem;
-            margin-top: 3rem;
-        }
-
-        .site-footer a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        /* ─── Loading state ───────────────────────────────────────── */
-        .loading {
-            text-align: center;
-            padding: 2rem;
-            color: var(--ink-muted);
-        }
-
-        /* ─── Error state ─────────────────────────────────────────── */
-        .error {
-            text-align: center;
-            padding: 2rem;
-            color: #8b0000;
-            background: #fdf0f0;
-            border-radius: 6px;
-        }
-
-        /* ─── Responsive ──────────────────────────────────────────── */
-        @media (max-width: 640px) {
-            .site-header__masthead {
-                font-size: 1.75rem;
-            }
-            .site-header__tagline {
-                font-size: 0.9rem;
-            }
-            .latest__title {
-                font-size: 1.2rem;
-            }
-            .latest__card-body {
-                padding: 1.5rem;
-            }
-            .archive__list {
-                grid-template-columns: 1fr;
-            }
-            .btn {
-                flex: 1;
-                text-align: center;
-            }
-        }
-
-        /* ─── Homepage visual refinement ─────────────────────────── */
-
-        .site-header {
-            border-top: 4px solid var(--accent);
-            padding: clamp(2rem, 5vw, 3.25rem) 1.5rem 2.25rem;
-        }
-
-        .site-header__brand {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.35rem;
-        }
-
-        .site-header__logo {
-            display: block;
-            width: clamp(76px, 10vw, 104px);
-            height: auto;
-            object-fit: contain;
-            margin-bottom: 0.35rem;
-        }
-
-        .site-header__masthead {
-            font-size: clamp(2rem, 5vw, 2.8rem);
-            line-height: 1.35;
-            margin-bottom: 0;
-        }
-
-        .site-header__tagline {
-            margin-top: 0.2rem;
-            line-height: 1.9;
-        }
-
-        .site-main {
-            width: 100%;
-        }
-
-        .intro,
-        .latest__card,
-        .archive__item {
-            border: 1px solid rgba(212, 201, 181, 0.65);
-        }
-
-        .intro {
-            border-right: 4px solid var(--accent);
-        }
-
-        .intro__details > summary:focus-visible,
-        a:focus-visible {
-            outline: 2px solid var(--accent-gold);
-            outline-offset: 4px;
-            border-radius: 3px;
-        }
-
-        .archive__item {
-            transition:
-                transform 0.15s ease,
-                box-shadow 0.15s ease,
-                border-color 0.15s ease;
-        }
-
-        .archive__item:hover {
-            border-color: var(--rule);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
-        }
-
-        @media (max-width: 640px) {
-            .site-header {
-                padding: 1.75rem 1rem;
-            }
-
-            .site-header__logo {
-                width: 76px;
-            }
-
-            .site-main {
-                padding: 1.25rem 1rem;
-            }
-
-            .intro {
-                padding: 1.25rem;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="دُردِ جام — مجله خبری روزانه؛ هضم و تحلیل اخبار بین‌المللی برای خوانندگان فارسی‌زبان">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f6f2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131110">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دُردِ جام — مجله خبری روزانه">
+<meta property="og:description" content="هر روز، تصویری منسجم از مهم‌ترین تحولات جهان برای خوانندگان فارسی‌زبان">
+<meta property="og:image" content="https://durde-jam.github.io/assets/images/durde_jam_logo.png">
+<meta property="og:locale" content="fa_IR">
+<title>دُردِ جام — مجله خبری روزانه</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@5.3.1/index.css">
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<style>
+/* ═══════════════ Foundation ═══════════════
+   Discipline: red is an accent, never a surface.
+   No letter-spacing on Persian text (breaks glyph joining). ═══════════════ */
+:root{
+  --bg:#f8f6f2;
+  --surface:#ffffff;
+  --surface-2:#f1eee7;
+  --ink:#171410;
+  --ink-soft:#454039;
+  --ink-muted:#8b8478;
+  --red:#c1121f;
+  --red-dark:#99101b;
+  --red-soft:rgba(193,18,31,.07);
+  --line:#e7e3da;
+  --line-strong:#d3cec3;
+  --stroke:#dcd6c9;
+  --ticker-bg:#151310;
+  --footer-bg:#171410;
+  --sk-hi:rgba(255,255,255,.6);
+  --radius:12px;
+  --maxw:1160px;
+  --shadow-sm:0 1px 2px rgba(25,20,12,.05);
+  --shadow-md:0 1px 2px rgba(25,20,12,.05),0 14px 36px -10px rgba(25,20,12,.12);
+  --shadow-lg:0 2px 4px rgba(25,20,12,.06),0 28px 64px -16px rgba(25,20,12,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131110;
+    --surface:#1c1916;
+    --surface-2:#242019;
+    --ink:#ece7dd;
+    --ink-soft:#c6bfb2;
+    --ink-muted:#8f8779;
+    --red:#e2343f;
+    --red-dark:#ef5560;
+    --red-soft:rgba(226,52,63,.10);
+    --line:#2b2721;
+    --line-strong:#3b352c;
+    --stroke:#3d372d;
+    --ticker-bg:#0d0c0a;
+    --footer-bg:#0d0c0a;
+    --sk-hi:rgba(255,255,255,.05);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    --shadow-md:0 1px 2px rgba(0,0,0,.35),0 14px 36px -10px rgba(0,0,0,.5);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 28px 64px -16px rgba(0,0,0,.65);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Estedad Variable','Estedad',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.8;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--red);color:#fff}
+a{color:var(--red);text-decoration:none}
+img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+section[id],main[id]{scroll-margin-top:5.5rem}
+
+/* ═══════════════ Reveal on scroll (early, so component hovers win) ═══════════════ */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .ticker__move,.brand__kicker .dot,.ticker__label .dot,.sk::after{animation:none}
+}
+
+/* ═══════════════ Skip link ═══════════════ */
+.skip-link{
+  position:fixed;inset-inline-start:1rem;top:-4.5rem;z-index:100;
+  background:var(--ink);color:var(--bg);
+  padding:.6rem 1.3rem;border-radius:9px;font-weight:700;font-size:.9rem;
+  transition:top .25s ease;
+}
+.skip-link:focus{top:.8rem}
+
+/* ═══════════════ Nav — brand lives here, like CNN ═══════════════ */
+.site-nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:3px solid var(--red);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .35s ease;
+}
+.site-nav.is-scrolled{box-shadow:var(--shadow-md)}
+.site-nav__inner{
+  max-width:var(--maxw);margin:0 auto;padding:.7rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.site-nav__brand{display:flex;align-items:center;gap:.65rem}
+.site-nav__logo{width:40px;height:40px;flex:none}
+.site-nav__name{font-size:1.18rem;font-weight:900;color:var(--ink);transition:color .2s}
+.site-nav__brand:hover .site-nav__name{color:var(--red)}
+.site-nav__links{display:flex;align-items:center;gap:1.6rem;font-size:.88rem}
+.site-nav__links a:not(.nav-tg){position:relative;padding:.3rem 0;color:var(--ink-soft);font-weight:700;transition:color .2s}
+.site-nav__links a:not(.nav-tg)::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;width:100%;height:2px;
+  border-radius:2px;background:var(--red);
+  transform:scaleX(0);transform-origin:center;transition:transform .25s ease;
+}
+.site-nav__links a:not(.nav-tg):hover,.site-nav__links a:not(.nav-tg).is-active{color:var(--red)}
+.site-nav__links a:not(.nav-tg):hover::after,.site-nav__links a:not(.nav-tg).is-active::after{transform:scaleX(1)}
+.nav-tg{
+  background:var(--ink);color:var(--bg) !important;
+  padding:.45rem 1.15rem;border-radius:8px;font-weight:700;
+  transition:background .2s,color .2s;
+}
+.nav-tg:hover{background:var(--red);color:#fff !important}
+.nav-burger{
+  display:none;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  cursor:pointer;transition:color .2s,border-color .2s;
+}
+.nav-burger:hover{color:var(--red);border-color:var(--red)}
+.nav-drawer{
+  display:grid;grid-template-rows:0fr;
+  background:var(--bg);border-bottom:1px solid transparent;
+  transition:grid-template-rows .3s ease;
+}
+.nav-drawer.is-open{grid-template-rows:1fr;border-bottom-color:var(--line)}
+.nav-drawer__inner{overflow:hidden;min-height:0;padding:0 1.5rem}
+.nav-drawer a{
+  display:block;padding:.85rem .2rem;font-weight:700;font-size:.95rem;
+  color:var(--ink-soft);border-top:1px solid var(--line);
+}
+.nav-drawer a:hover{color:var(--red)}
+
+/* ═══════════════ Ticker — broadcast bar ═══════════════ */
+.ticker{display:flex;align-items:stretch;background:var(--ticker-bg)}
+.ticker__label{
+  flex:none;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;
+  padding:.55rem 1.1rem;display:flex;align-items:center;gap:.55rem;white-space:nowrap;
+}
+.ticker__label .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+.ticker__track{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.ticker__move{display:inline-block;padding:.55rem 0;animation:ticker 80s linear infinite}
+.ticker:hover .ticker__move{animation-play-state:paused}
+.ticker__move span{color:#d8d3c8;font-size:.85rem;font-weight:600;margin:0 1.4rem}
+.ticker__move span b{color:#fff;font-weight:800;margin-inline-end:.45rem}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ═══════════════ Brand strip — one quiet line, no logo splash ═══════════════ */
+.brand{
+  max-width:var(--maxw);margin:0 auto;
+  padding:clamp(3rem,7vw,4.6rem) 1.5rem 0;text-align:center;
+  background:radial-gradient(42rem 15rem at 50% 0,var(--red-soft),transparent 72%);
+}
+.brand__kicker{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;font-weight:800;color:var(--red);
+  border:1.5px solid var(--red);border-radius:999px;
+  padding:.3rem 1.05rem;margin-bottom:1.2rem;
+}
+.brand__kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.brand__tag{
+  font-size:clamp(1.15rem,2.7vw,1.5rem);line-height:1.95;font-weight:500;
+  color:var(--ink-soft);max-width:50rem;margin:0 auto;
+}
+.brand__tag b{color:var(--ink);font-weight:800}
+.brand__date{margin-top:1.2rem;font-size:.85rem;font-weight:600;color:var(--ink-muted)}
+.brand__date::before,.brand__date::after{content:"—";margin:0 .55rem;opacity:.45}
+
+/* ═══════════════ Stats — slim strip, hairline separators ═══════════════ */
+.stats{max-width:var(--maxw);margin:clamp(2.2rem,5vw,3rem) auto 0;padding:0 1.5rem}
+.stats__grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.stat{padding:1.35rem 1rem;text-align:center;position:relative}
+.stat + .stat::before{content:"";position:absolute;inset-inline-start:0;top:25%;bottom:25%;width:1px;background:var(--line)}
+.stat__num{font-size:clamp(1.55rem,3.4vw,2.15rem);font-weight:900;color:var(--ink);line-height:1.35;font-variant-numeric:tabular-nums}
+.stat__label{font-size:.8rem;color:var(--ink-muted);font-weight:600;margin-top:.2rem}
+
+/* ═══════════════ Sections — bold title + full-width hairline (BBC/CNN) ═══════════════ */
+.section{max-width:var(--maxw);margin:0 auto;padding:clamp(2.8rem,6vw,4rem) 1.5rem}
+.section__head{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.8rem}
+.section__title{
+  font-size:clamp(1.3rem,3vw,1.6rem);font-weight:900;color:var(--ink);
+  position:relative;padding-inline-start:1.1rem;white-space:nowrap;
+}
+.section__title::before{
+  content:"";position:absolute;inset-inline-start:0;top:.32em;bottom:.32em;width:5px;
+  background:var(--red);border-radius:2px;
+}
+.section__head::after{content:"";flex:1;height:1px;background:var(--line)}
+.section__hint{font-size:.82rem;color:var(--ink-muted);font-weight:600;white-space:nowrap}
+
+/* ═══════════════ Lead story — the headline is the hero ═══════════════ */
+.latest{
+  position:relative;border:1px solid var(--line);border-radius:18px;
+  background:radial-gradient(28rem 16rem at 88% 0,var(--red-soft),transparent 65%),var(--surface);
+  padding:clamp(1.8rem,4.5vw,3.2rem);
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;
+  overflow:hidden;
+  box-shadow:var(--shadow-md);
+  transition:box-shadow .3s ease,transform .3s ease;
+}
+.latest:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.latest::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--red)}
+.latest__numwrap{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.latest__num{
+  font-size:clamp(4.2rem,11vw,8rem);font-weight:900;line-height:1;
+  color:transparent;-webkit-text-stroke:2px var(--stroke);
+  text-align:center;direction:ltr;
+}
+.latest__numcap{font-size:.78rem;font-weight:700;color:var(--ink-muted)}
+.latest__meta{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;font-size:.8rem;color:var(--ink-muted);font-weight:600}
+.latest__badge{
+  background:var(--red);color:#fff;font-weight:800;font-size:.73rem;
+  padding:.22rem .8rem;border-radius:4px;
+}
+.latest__title{
+  font-size:clamp(1.4rem,3.6vw,2.25rem);font-weight:800;line-height:1.55;
+  color:var(--ink);margin:.75rem 0 .5rem;
+}
+.latest__summary{color:var(--ink-soft);font-size:.98rem;line-height:1.95}
+.latest__actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+
+/* ═══════════════ Buttons ═══════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.72rem 1.5rem;border-radius:10px;font-size:.95rem;font-weight:800;
+  transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s;
+  border:1.5px solid transparent;cursor:pointer;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{transition:transform .25s}
+.btn--primary{background:var(--red);color:#fff;box-shadow:0 6px 16px -6px rgba(193,18,31,.5)}
+.btn--primary:hover{background:var(--red-dark);color:#fff}
+.btn--primary:hover svg{transform:translateX(-3px)}
+.btn--ghost{border-color:var(--line-strong);color:var(--ink);background:var(--surface)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* ═══════════════ Search ═══════════════ */
+.search{position:relative;margin-bottom:1.6rem}
+.search input{
+  width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;
+  padding:.82rem 1.3rem;padding-inline-end:3.6rem;
+  color:var(--ink);font-family:inherit;font-size:.94rem;font-weight:500;
+  outline:none;box-shadow:var(--shadow-sm);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search input:focus{border-color:var(--red);box-shadow:0 0 0 3.5px var(--red-soft)}
+.search input:focus-visible{outline:none}
+.search input::placeholder{color:var(--ink-muted)}
+.search__icon{position:absolute;inset-inline-end:2.85rem;top:50%;transform:translateY(-50%);opacity:.45;pointer-events:none}
+.search kbd{
+  position:absolute;inset-inline-end:.9rem;top:50%;transform:translateY(-50%);
+  font-family:inherit;font-size:.75rem;font-weight:700;color:var(--ink-muted);
+  background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
+  padding:.1rem .55rem;pointer-events:none;
+}
+
+/* ═══════════════ Archive — quiet cards, red on hover only ═══════════════ */
+.archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.card{
+  position:relative;display:flex;gap:1.1rem;align-items:flex-start;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.3rem;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.card::before{
+  content:"";position:absolute;inset-inline-start:0;top:14%;bottom:14%;width:3px;border-radius:3px;
+  background:var(--red);transform:scaleY(0);transform-origin:center;transition:transform .25s ease;
+}
+.card:hover{
+  transform:translateY(-3px);border-color:var(--line-strong);
+  box-shadow:var(--shadow-md);
+}
+.card:hover::before{transform:scaleY(1)}
+.card__num{
+  flex:none;min-width:2.8rem;
+  color:var(--red);font-weight:900;font-size:1.3rem;line-height:1.2;direction:ltr;
+  padding-top:.1rem;text-align:center;
+}
+.card__body{min-width:0}
+.card__date{font-size:.73rem;color:var(--ink-muted);font-weight:600;margin-bottom:.15rem}
+.card__title{
+  font-size:.92rem;font-weight:700;line-height:1.75;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  transition:color .18s;
+}
+.card:hover .card__title{color:var(--red)}
+.card--empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:3rem 1rem;
+  border-style:dashed;box-shadow:none;
+}
+
+/* ═══════════════ Process — سه گام، هر روز ═══════════════ */
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.step{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1.7rem 1.5rem 1.6rem;overflow:hidden;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.step::after{
+  content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+  background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .35s ease;
+}
+.step:hover::after{transform:scaleY(1)}
+.step__no{
+  font-size:2.5rem;font-weight:900;line-height:1;margin-bottom:.9rem;direction:ltr;
+  color:transparent;-webkit-text-stroke:1.5px var(--stroke);
+}
+.step h3{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:.55rem}
+.step p{font-size:.92rem;color:var(--ink-soft);line-height:1.9}
+@supports not (-webkit-text-stroke:1px black){.latest__num,.step__no{color:var(--line-strong)}}
+
+/* ═══════════════ About ═══════════════ */
+.about{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(1.8rem,4vw,3rem);
+  max-width:820px;margin:0 auto;box-shadow:var(--shadow-sm);
+}
+.about p{color:var(--ink-soft);margin-bottom:1.1rem;font-size:.97rem;line-height:2}
+.about h3{
+  font-size:1.2rem;font-weight:900;color:var(--ink);margin:1.7rem 0 .9rem;
+  position:relative;padding-inline-start:1.1rem;
+}
+.about h3::before{
+  content:"";position:absolute;inset-inline-start:0;top:.3em;bottom:.3em;width:5px;
+  background:var(--red);border-radius:2px;
+}
+.about blockquote{
+  margin:1.8rem 0;padding:1.1rem 1.5rem;
+  border-inline-start:3px solid var(--red);
+  background:var(--red-soft);border-radius:10px;
+  font-size:1.12rem;font-weight:800;color:var(--ink);
+}
+
+/* ═══════════════ CTA band + Footer — one calm dark closing block ═══════════════ */
+.cta{background:var(--footer-bg);text-align:center;padding:clamp(3.4rem,8vw,5rem) 1.5rem;position:relative;overflow:hidden}
+.cta::before{
+  content:"";position:absolute;left:50%;top:-14rem;width:44rem;height:28rem;
+  transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(193,18,31,.22),transparent 75%);
+  pointer-events:none;
+}
+.cta__title{font-size:clamp(1.45rem,3.6vw,2.1rem);font-weight:900;color:#fff;position:relative}
+.cta__text{color:#a59c8e;max-width:38rem;margin:.7rem auto 1.8rem;font-size:.98rem;line-height:1.9;position:relative}
+.btn--cta{background:var(--red);color:#fff;position:relative;box-shadow:0 10px 30px -8px rgba(193,18,31,.55)}
+.btn--cta:hover{background:var(--red-dark);color:#fff}
+.btn--cta:hover svg{transform:translateX(-3px)}
+.site-footer{
+  background:var(--footer-bg);border-top:1px solid rgba(255,255,255,.07);
+  padding:2.4rem 1.5rem 2.6rem;text-align:center;color:#97907f;font-size:.87rem;
+}
+.site-footer__inner{max-width:var(--maxw);margin:0 auto}
+.site-footer__brand{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.5rem;
+}
+.site-footer__logo{width:32px;height:32px}
+.site-footer__tag{color:#8a8274;margin-bottom:1.3rem;font-size:.85rem}
+.site-footer a{color:#ff7b7b}
+.site-footer a:hover{color:#fff}
+.site-footer__links{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;font-weight:600;margin-bottom:1.5rem}
+.site-footer__links span{opacity:.4}
+.site-footer .site-footer__links a{color:#b5ad9e}
+.site-footer .site-footer__links a:hover{color:#fff}
+.site-footer__bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+
+/* ═══════════════ Back to top ═══════════════ */
+.to-top{
+  position:fixed;bottom:1.25rem;inset-inline-start:1.25rem;z-index:60;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-md);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .3s,visibility .3s,transform .3s,color .2s,border-color .2s;
+}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.to-top:hover{color:var(--red);border-color:var(--red)}
+
+/* ═══════════════ Skeleton loading ═══════════════ */
+.skeleton{
+  position:relative;border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  box-shadow:var(--shadow-sm);
+  padding:clamp(1.8rem,4.5vw,3.2rem);
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;
+}
+.sk{position:relative;overflow:hidden;background:var(--surface-2);border-radius:8px}
+.sk::after{
+  content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,var(--sk-hi),transparent);
+  animation:shimmer 1.5s infinite;
+}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.sk--num{width:clamp(4.5rem,10vw,7rem);height:5.6rem;border-radius:14px}
+.sk__lines{display:flex;flex-direction:column;gap:.95rem}
+.sk--badge{width:6.5rem;height:1.35rem;border-radius:5px}
+.sk--line{height:.95rem}
+.sk__btns{display:flex;gap:.7rem;margin-top:.5rem}
+.sk--btn{width:7.5rem;height:2.6rem;border-radius:10px}
+
+/* ═══════════════ Loading / error ═══════════════ */
+.loading,.error{color:var(--ink-muted);padding:2rem;text-align:center;font-weight:600}
+.error{color:var(--red)}
+
+/* ═══════════════ Responsive ═══════════════ */
+@media (max-width:760px){
+  .site-nav__links{display:none}
+  .nav-burger{display:inline-flex}
+  .stats__grid{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3)::before{display:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .latest,.skeleton{grid-template-columns:1fr;text-align:center}
+  .latest__meta,.latest__actions{justify-content:center}
+  .latest::before{inset-inline:0;top:0;bottom:auto;height:4px;width:auto}
+  .section__head{flex-wrap:wrap;gap:.4rem 1rem}
+  .section__head::after{display:none}
+  .search kbd{display:none}
+  .search input{padding-inline-end:2.6rem}
+  .search__icon{inset-inline-end:1.05rem}
+  .brand{padding-top:2.4rem}
+}
+</style>
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header__brand">
-            <img
-                class="site-header__logo"
-                src="/assets/images/durde_jam_logo.png"
-                alt="نشان دُردِ جام"
-                width="96"
-                height="96"
-                fetchpriority="high"
-            >
-            <h1 class="site-header__masthead">دُردِ جام</h1>
-            <p class="site-header__tagline">مجله خبری هفتگی برای <span>خوانندگان فارسی‌زبان</span></p>
+
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<header class="site-nav" id="site-nav">
+  <div class="site-nav__inner">
+    <a class="site-nav__brand" href="#">
+      <img class="site-nav__logo" src="https://durde-jam.github.io/assets/images/durde_jam_logo.png" alt="نشان دُردِ جام" width="40" height="40" fetchpriority="high">
+      <span class="site-nav__name">دُردِ جام</span>
+    </a>
+    <nav class="site-nav__links" aria-label="ناوبری اصلی">
+      <a href="#latest">آخرین شماره</a>
+      <a href="#archive">آرشیو</a>
+      <a href="#about">درباره</a>
+      <a class="nav-tg" href="https://t.me/Durde_Jam" target="_blank" rel="noopener noreferrer">تلگرام ↗</a>
+    </nav>
+    <button class="nav-burger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav-drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <nav class="nav-drawer__inner" aria-label="منوی موبایل">
+      <a href="#latest">آخرین شماره</a>
+      <a href="#archive">آرشیو</a>
+      <a href="#about">درباره</a>
+      <a href="https://t.me/Durde_Jam" target="_blank" rel="noopener noreferrer">کانال تلگرام ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" id="ticker" hidden>
+  <div class="ticker__label"><span class="dot" aria-hidden="true"></span>آخرین تیترها</div>
+  <div class="ticker__track"><div class="ticker__move" id="ticker-move"></div></div>
+</div>
+
+<section class="brand">
+  <div class="brand__kicker"><span class="dot" aria-hidden="true"></span> مجله خبری روزانه</div>
+  <p class="brand__tag">هر روز، <b>تصویری منسجم از مهم‌ترین تحولات جهان</b> برای خوانندگان فارسی‌زبان — دور از هیاهو، تکرار و انباشت خبر.</p>
+  <p class="brand__date" hidden><span id="brand-date"></span></p>
+</section>
+
+<div class="stats reveal">
+  <div class="stats__grid">
+    <div class="stat"><div class="stat__num" data-count="70" data-prefix="+">+۷۰</div><div class="stat__label">منبع خبری رصدشده</div></div>
+    <div class="stat"><div class="stat__num" data-count="1000" data-prefix="~">~۱٬۰۰۰</div><div class="stat__label">مقاله پردازش‌شده در روز</div></div>
+    <div class="stat"><div class="stat__num" data-count="5000">۵٬۰۰۰</div><div class="stat__label">کلمه گزیدهٔ روزانه</div></div>
+    <div class="stat"><div class="stat__num" id="stat-issues">—</div><div class="stat__label">شماره منتشرشده</div></div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="section" id="latest">
+    <div id="latest-box">
+      <div class="skeleton" aria-hidden="true">
+        <div class="sk sk--num"></div>
+        <div class="sk__lines">
+          <div class="sk sk--badge"></div>
+          <div class="sk sk--line" style="width:92%"></div>
+          <div class="sk sk--line" style="width:75%"></div>
+          <div class="sk sk--line" style="width:55%"></div>
+          <div class="sk__btns"><div class="sk sk--btn"></div><div class="sk sk--btn"></div></div>
         </div>
-    </header>
+      </div>
+      <noscript><div class="error">برای نمایش شماره‌ها، جاوااسکریپت را فعال کنید.</div></noscript>
+    </div>
+  </section>
 
-    <main class="site-main">
-        <section class="intro">
-            <details class="intro__details">
-                <summary class="intro__title">درباره دُردِ جام</summary>
+  <section class="section" id="archive">
+    <div class="section__head reveal">
+      <h2 class="section__title">آرشیو شماره‌ها</h2>
+      <div class="section__hint" id="archive-count"></div>
+    </div>
+    <div class="search reveal">
+      <svg class="search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search-input" placeholder="جست‌وجو در شماره‌ها و تیترها…" autocomplete="off" aria-label="جست‌وجو در شماره‌ها">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="archive" id="archive-list"></div>
+  </section>
 
-                <div class="intro__body">
-                <p>
-                    دُردِ جام یک مجله خبری هفتگی است که با رصد بیش از ۷۰ منبع خبری و پردازش حدود ۱۰۰۰ مقاله در هر روز، مهم‌ترین تحولات بین‌المللی را گردآوری، تحلیل و دسته‌بندی می‌کند.
-                </p>
+  <section class="section" id="process">
+    <div class="section__head reveal">
+      <h2 class="section__title">از رصد تا روایت</h2>
+      <div class="section__hint">سه گام، هر روز</div>
+    </div>
+    <div class="process">
+      <article class="step reveal">
+        <div class="step__no" aria-hidden="true">۰۱</div>
+        <h3>رصد و گردآوری</h3>
+        <p>هر روز بیش از ۷۰ منبع خبری رصد می‌شود و حدود ۱٬۰۰۰ مقاله گردآوری و پردازش می‌شود تا تصویر روز کامل باشد.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step__no" aria-hidden="true">۰۲</div>
+        <h3>خوشه‌بندی و تحلیل</h3>
+        <p>با تحلیل معنایی و هوش مصنوعی، روایت‌های مرتبط شناسایی و کنار هم قرار می‌گیرند و مطالب تکراری کنار گذاشته می‌شوند.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step__no" aria-hidden="true">۰۳</div>
+        <h3>روایت منسجم</h3>
+        <p>خروجی، گزیده‌ای حدوداً ۵٬۰۰۰ کلمه‌ای است؛ تصویری فشرده از مهم‌ترین تحولات جهان و ارتباط میان آن‌ها.</p>
+      </article>
+    </div>
+  </section>
 
-                <p>
-                    این فرایند با بهره‌گیری از هوش مصنوعی، تحلیل معنایی و خوشه‌بندی اخبار انجام می‌شود؛ از شناسایی روایت‌های مرتبط و مطالب تکراری گرفته تا کنار هم قرار دادن رویدادهایی که در منابع مختلف و موضوعات گوناگون پراکنده‌اند.
-                </p>
+  <section class="section" id="about">
+    <div class="section__head reveal">
+      <h2 class="section__title">درباره دُردِ جام</h2>
+    </div>
+    <div class="about reveal">
+      <p>
+        دُردِ جام یک مجله خبری روزانه است که با رصد بیش از ۷۰ منبع خبری و پردازش حدود ۱۰۰۰ مقاله در هر روز، مهم‌ترین تحولات بین‌المللی را گردآوری، تحلیل و دسته‌بندی می‌کند.
+      </p>
+      <p>
+        این فرایند با بهره‌گیری از هوش مصنوعی، تحلیل معنایی و خوشه‌بندی اخبار انجام می‌شود؛ از شناسایی روایت‌های مرتبط و مطالب تکراری گرفته تا کنار هم قرار دادن رویدادهایی که در منابع مختلف و موضوعات گوناگون پراکنده‌اند.
+      </p>
+      <p>
+        خروجی، مجله‌ای منسجم و گزیده با حدود ۵۰۰۰ کلمه است: تصویری فشرده از مهم‌ترین تحولات جهان، با تمرکز بر آنچه برای تصمیم‌گیری و درک شرایط ایران و منطقه اهمیت دارد. هدف این است که خواننده به‌جای جابه‌جایی میان ده‌ها منبع خبری، بتواند در زمانی محدود به درکی روشن‌تر از رویدادها و ارتباط میان آن‌ها برسد.
+      </p>
+      <h3>چرا دُردِ جام؟</h3>
+      <p>
+        ما در عصر انباشت اطلاعات زندگی می‌کنیم. هر روز حجم عظیمی از خبرها، تحلیل‌ها و روایت‌ها از مسیرهای گوناگون به ما می‌رسند: سیاست، اقتصاد، علم، فناوری، فرهنگ و ژئوپلیتیک. هرکدام بخشی از واقعیت را بازتاب می‌دهند، اما کنار هم قرار دادن این قطعات و فهم ارتباط میان آن‌ها به زمان و توجه زیادی نیاز دارد.
+      </p>
+      <p>
+        خواندن همه این مطالب به‌صورت جداگانه عملاً ممکن نیست. جابه‌جایی مداوم میان موضوعات و منابع مختلف، تمرکز را فرسوده می‌کند و گاهی روایت‌های مهم در میان انبوه خبرهای پراکنده گم می‌شوند. حتی خواننده‌ای که با جدیت اخبار را دنبال می‌کند، ناگزیر بخشی از تصویر کلی را از دست می‌دهد.
+      </p>
+      <blockquote>خواندن باید پیوسته حس شود، نه تکه‌تکه.</blockquote>
+      <p>
+        دُردِ جام تلاشی است برای پاسخ به همین مسئله: تبدیل جریان پراکنده اخبار به تجربه‌ای پیوسته از خواندن و فهمیدن. تجربه‌ای که در آن رویدادهای مهم نه به‌صورت خبرهایی منفصل، بلکه در قالب تصویری منسجم‌تر از جهان پیش روی خواننده قرار می‌گیرند.
+      </p>
+      <p>
+        ما باور داریم اطلاعات مهم‌اند، اما شیوه ارائه و روایت آن‌ها نیز اهمیت دارد. یک مجله خبری خوب فقط مجموعه‌ای از خبرهای مهم نیست؛ باید به خواننده کمک کند میان رویدادها ارتباط برقرار کند، اهمیت آن‌ها را تشخیص دهد و بدون غرق شدن در جزئیات پراکنده، تصویر بزرگ‌تر را ببیند.
+      </p>
+      <blockquote>تجربهٔ خواندن به‌اندازهٔ خود اطلاعات اهمیت دارد.</blockquote>
+      <p>
+        دُردِ جام می‌خواهد این تجربه آرام، پیوسته، دقیق و قابل اعتماد باشد؛ دور از تکرار، حواشی و هیاهوی خبری.
+      </p>
+    </div>
+  </section>
+</main>
 
-                <p>
-                    خروجی، مجله‌ای منسجم و گزیده با حدود ۵۰۰۰ کلمه است: تصویری فشرده از مهم‌ترین تحولات جهان، با تمرکز بر آنچه برای تصمیم‌گیری و درک شرایط ایران و منطقه اهمیت دارد. هدف این است که خواننده به‌جای جابه‌جایی میان ده‌ها منبع خبری، بتواند در زمانی محدود به درکی روشن‌تر از رویدادها و ارتباط میان آن‌ها برسد.
-                </p>
+<section class="cta">
+  <h2 class="cta__title">در تلگرام همراه باشید</h2>
+  <p class="cta__text">برای بازخورد، گزارش خطا و پیگیری دُردِ جام، کانال تلگرام ما در دسترس است.</p>
+  <a class="btn btn--cta" href="https://t.me/Durde_Jam" target="_blank" rel="noopener noreferrer">عضویت در کانال تلگرام
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </a>
+</section>
 
-                <h3>چرا دُردِ جام؟</h3>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__logo" src="https://durde-jam.github.io/assets/images/durde_jam_logo.png" alt="نشان دُردِ جام" width="32" height="32" loading="lazy">
+      دُردِ جام
+    </div>
+    <p class="site-footer__tag">مجله خبری روزانه — دور از هیاهو، تکرار و انباشت خبر.</p>
+    <nav class="site-footer__links" aria-label="پیوندهای پایانی">
+      <a href="#latest">آخرین شماره</a><span aria-hidden="true">·</span>
+      <a href="#archive">آرشیو</a><span aria-hidden="true">·</span>
+      <a href="#about">درباره</a><span aria-hidden="true">·</span>
+      <a href="https://t.me/Durde_Jam" target="_blank" rel="noopener noreferrer">تلگرام ↗</a>
+    </nav>
+    <div class="site-footer__bottom">
+      <p>© ۱۴۰۵–۱۴۰۶</p>
+      <p>برای بازخورد و گزارش خطا: <a href="https://t.me/Durde_Jam" target="_blank" rel="noopener noreferrer">کانال تلگرام دُردِ جام</a></p>
+    </div>
+  </div>
+</footer>
 
-                <p>
-                    ما در عصر انباشت اطلاعات زندگی می‌کنیم. هر روز حجم عظیمی از خبرها، تحلیل‌ها و روایت‌ها از مسیرهای گوناگون به ما می‌رسند: سیاست، اقتصاد، علم، فناوری، فرهنگ و ژئوپلیتیک. هرکدام بخشی از واقعیت را بازتاب می‌دهند، اما کنار هم قرار دادن این قطعات و فهم ارتباط میان آن‌ها به زمان و توجه زیادی نیاز دارد.
-                </p>
+<button class="to-top" id="to-top" aria-label="بازگشت به بالای صفحه">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
 
-                <p>
-                    خواندن همه این مطالب به‌صورت جداگانه عملاً ممکن نیست. جابه‌جایی مداوم میان موضوعات و منابع مختلف، تمرکز را فرسوده می‌کند و گاهی روایت‌های مهم در میان انبوه خبرهای پراکنده گم می‌شوند. حتی خواننده‌ای که با جدیت اخبار را دنبال می‌کند، ناگزیر بخشی از تصویر کلی را از دست می‌دهد.
-                </p>
+<script>
+/* ─── Issue manifest ────────────────────────────────────────────
+   Same architecture as before: the page reads /issues.json and
+   renders latest + archive. To publish a new edition, add an
+   entry to issues.json and push — no homepage rebuild required.
+   A snapshot of the manifest is embedded as an offline fallback
+   (the live fetch wins whenever it succeeds). ─────────────── */
+(function () {
+  'use strict';
 
-                <blockquote>
-                    خواندن باید پیوسته حس شود، نه تکه‌تکه.
-                </blockquote>
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-                <p>
-                    دُردِ جام تلاشی است برای پاسخ به همین مسئله: تبدیل جریان پراکنده اخبار به تجربه‌ای پیوسته از خواندن و فهمیدن. تجربه‌ای که در آن رویدادهای مهم نه به‌صورت خبرهایی منفصل، بلکه در قالب تصویری منسجم‌تر از جهان پیش روی خواننده قرار می‌گیرند.
-                </p>
+  var FALLBACK = /*__FALLBACK__*/[{"number":44,"date_jalali":"۱۴۰۵/۰۹/۱۰","title":"مصاحبه اختصاصی با رهبر کُرد سوریه؛ افشای فشارها برای تقابل با حزب‌الله و راهبرد بقا در شمال سوریه","url":"/issues/issue_44.html"},{"number":43,"date_jalali":"۱۴۰۵/۰۹/۰۹","title":"بازسازی ساختار امنیتی ایران؛ تغییرات در وزارت اطلاعات به دستور مستقیم مجتبی خامنه‌ای","url":"/issues/issue_43.html"},{"number":42,"date_jalali":"۱۴۰۵/۰۹/۰۸","title":"ایران فراتر از دلار؛ بن‌بست تحریم‌های مالی آمریکا و نقش بانک‌های چینی در زنجیره درآمد نفت ایران","url":"/issues/issue_42.html"},{"number":41,"date_jalali":"۱۴۰۵/۰۹/۰۷","title":"سقوط ریال به آستانه ۳ میلیون در برابر دلار و فشار محاصره بر اقتصاد ایران","url":"/issues/issue_41.html"},{"number":40,"date_jalali":"۱۴۰۵/۰۹/۰۶","title":"جنگ ایران در نقطه گردش؛ ترامپ به تهران «فرصت هوشمند بودن» می‌دهد و کویت پس از حمله پهپادی سفیر ایران را احضار می‌کند","url":"/issues/issue_40.html"},{"number":39,"date_jalali":"۱۴۰۵/۰۹/۰۵","title":"شکاف میان نتانیاهو و ترامپ درباره اقدام نظامی علیه برنامه ادعایی سلاح‌های شیمیایی ایران","url":"/issues/issue_39.html"},{"number":38,"date_jalali":"۱۴۰۵/۰۹/۰۴","title":"محکومیت هوآوی در ۱۰ اتهام توسط هیئت منصفه آمریکایی و پیوند پرونده با تحریم‌های ایران","url":"/issues/issue_38.html"},{"number":37,"date_jalali":"۱۴۰۵/۰۹/۰۳","title":"دیدار ونس و روبیو با نخست‌وزیر قطر در سایه ابهام درباره نیت ترامپ برای ایران","url":"/issues/issue_37.html"},{"number":36,"date_jalali":"۱۴۰۵/۰۹/۰۲","title":"نتایج COP31 آنتالیا — پایان طولانی‌ترین نشست اقلیمی تاریخ و شکست بر سر سوخت‌های فسیلی","url":"/issues/issue_36.html"},{"number":35,"date_jalali":"۱۴۰۵/۰۹/۰۱","title":"اصرار ایران بر جاه‌طلبی‌های هسته‌ای پس از درگیری؛ خطر فروپاشی نظم عدم اشاعه پس از جنگ جهانی دوم","url":"/issues/issue_35.html"},{"number":34,"date_jalali":"۱۴۰۵/۰۸/۳۰","title":"جنگ ایران بر خط مقدم تنگه هرمز؛ بیانیه آلمان-قطر، موضع عراقچی و تکذیب آمریکایی","url":"/issues/issue_34.html"},{"number":33,"date_jalali":"۱۴۰۵/۰۸/۲۹","title":"تقابل کنگره و کاخ سفید بر سر اختیارات اضطراری و سرنوشت جنگ ایران","url":"/issues/issue_33.html"},{"number":32,"date_jalali":"۱۴۰۵/۰۸/۲۸","title":"نشست شِنزِن و روز پرآشوب خاورمیانه — ترامپ، پوتین و شی‌جین‌پینگ «اعلامیهٔ صلح» صادر کردند در حالی که جنگ ایران دامن‌گیر منطقه می‌شود","url":"/issues/issue_32.html"},{"number":31,"date_jalali":"۱۴۰۵/۰۸/۲۷","title":"حمله موشکی آمریکا به مدرسه شجره‌طیّبه میناب؛ تحلیل حقوقی و پیامدهای اخلاقی","url":"/issues/issue_31.html"},{"number":30,"date_jalali":"۱۴۰۵/۰۸/۲۶","title":"حمله موشکی ۲۸ فوریه ۲۰۲۶ آمریکا به مدرسه شجره طیبه میناب و روایت حقوق بین‌الملل از جنایت جنگی محتمل","url":"/issues/issue_30.html"},{"number":29,"date_jalali":"۱۴۰۵/۰۸/۲۵","title":"محکومیت ۶۴ بحرینی به حبس ابد و حملات موشکی ایران به پایگاه بحرین — گسترش جبهه جنوبی","url":"/issues/issue_29.html"},{"number":28,"date_jalali":"۱۴۰۵/۰۸/۲۴","title":"حمله پهپادی سپاه به پایگاه بحرین و محکومیت همزمان چهار کشور عربی","url":"/issues/issue_28.html"},{"number":27,"date_jalali":"۱۴۰۵/۰۸/۲۳","title":"سقوط جنسن هوانگ و «تله زیبایی» چین در قلب رقابت هوش مصنوعی","url":"/issues/issue_27.html"},{"number":26,"date_jalali":"۱۴۰۵/۰۸/۲۲","title":"نگرانی فزاینده آژانس بین‌المللی انرژی اتمی از تأسیسات غنی‌سازی اورانیوم اصفهان و بن‌بست بازرسی پس از حملات خرداد ۱۴۰۴","url":"/issues/issue_26.html"},{"number":25,"date_jalali":"۱۴۰۵/۰۸/۲۱","title":"دیپلماسی در سایه جنگ؛ جی‌دی ونس در آستانه گفت‌وگوی حضوری با محسن رضایی در حالی که حوثی‌ها منطقه مکه را هدف قرار دادند","url":"/issues/issue_25.html"},{"number":24,"date_jalali":"۱۴۰۵/۰۸/۲۰","title":"کنگره دموکراتیک و سرنوشت جنگ ایران — پایان رسمی جنگ در گرو وتوی ترامپ","url":"/issues/issue_24.html"},{"number":23,"date_jalali":"۱۴۰۵/۰۸/۱۹","title":"فرانسه سپاه پاسداران را مسئول هک یخچال‌های تجاری دانست؛ ایران تکذیب کرد و تنش دیپلماتیک بالا گرفت","url":"/issues/issue_23.html"},{"number":22,"date_jalali":"۱۴۰۵/۰۸/۱۸","title":"اتهام رسمی پاریس به سپاه درباره حمله سایبری به یخچال‌های فرانسه و احضار سفیر ایران","url":"/issues/issue_22.html"},{"number":21,"date_jalali":"۱۴۰۵/۰۸/۱۷","title":"تیراندازی کراکوف و سؤال واکنش اروپا به افراط‌گرایی راست","url":"/issues/issue_21.html"},{"number":20,"date_jalali":"۱۴۰۵/۰۸/۱۶","title":"وزیر دفاع آمریکا زیر سایه استیضاح، «جنگ با ایران» را در دستور کار پنتاگون می‌بیند","url":"/issues/issue_20.html"},{"number":19,"date_jalali":"۱۴۰۵/۰۸/۱۵","title":"انتخابات میان‌دوره‌ای آمریکا و تصمیم در آستانه برخورد بر سر برنامه هسته‌ای ایران","url":"/issues/issue_19.html"},{"number":18,"date_jalali":"۱۴۰۵/۰۸/۱۴","title":"تشدید حملات به تانکرهای نفتی در تنگه هرمز و پیامدهای سیاسی پس از تنبیه انتخاباتی ترامپ","url":"/issues/issue_18.html"},{"number":17,"date_jalali":"۱۴۰۵/۰۸/۱۳","title":"بازگشت دموکرات‌ها به کنگره و اتهام صریح ونس به جنگ ایران","url":"/issues/issue_17.html"},{"number":16,"date_jalali":"۱۴۰۵/۰۸/۱۲","title":"حمله نیروهای آمریکایی به جزیره قشم ایران و ابهام در گستره عملیات","url":"/issues/issue_16.html"},{"number":15,"date_jalali":"۱۴۰۵/۰۸/۱۲","title":"پزشکیان: رهبر انقلاب اختیارات خاصی به دولت برای مذاکره اعطا کرده‌اند","url":"/issues/issue_15.html"},{"number":14,"date_jalali":"۱۴۰۵/۰۸/۱۰","title":"مذاکرات هرمز در سومین روز دوحه؛ حمله به نفتکش، هشدار ترامپ و بی‌پاسخ‌ماندن پرسش اصلی","url":"/issues/issue_14.html"},{"number":13,"date_jalali":"۱۴۰۵/۰۸/۰۹","title":"حمله مین چسبی به نفتکش اماراتی در تنگه هرمز و تغییر تاکتیک سپاه پاسداران","url":"/issues/issue_13.html"},{"number":12,"date_jalali":"۱۴۰۵/۰۸/۰۲","title":"شماره ۱۲","url":"/issues/issue_12.html"},{"number":11,"date_jalali":"","title":"شماره 11","url":"/issues/issue_11.html"},{"number":10,"date_jalali":"","title":"شماره 10","url":"/issues/issue_10.html"}]/*__END__*/;
 
-                <p>
-                    ما باور داریم اطلاعات مهم‌اند، اما شیوه ارائه و روایت آن‌ها نیز اهمیت دارد. یک مجله خبری خوب فقط مجموعه‌ای از خبرهای مهم نیست؛ باید به خواننده کمک کند میان رویدادها ارتباط برقرار کند، اهمیت آن‌ها را تشخیص دهد و بدون غرق شدن در جزئیات پراکنده، تصویر بزرگ‌تر را ببیند.
-                </p>
+  function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
-                <blockquote>
-                    تجربهٔ خواندن به‌اندازهٔ خود اطلاعات اهمیت دارد.
-                </blockquote>
+  function toFa(n) {
+    return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+  }
 
-                <p>
-                    دُردِ جام می‌خواهد این تجربه آرام، پیوسته، دقیق و قابل اعتماد باشد؛ دور از تکرار، حواشی و هیاهوی خبری.
-                </p>
-                </div>
-            </details>
-        </section>
+  function fmtFa(n) {
+    var s = String(n), out = '', c = 0, i;
+    for (i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      c++;
+      if (c % 3 === 0 && i > 0) out = '٬' + out;
+    }
+    return toFa(out);
+  }
 
-        <section class="latest" id="latest">
-            <div class="loading">در حال بارگذاری آخرین شماره…</div>
-        </section>
+  function countUp(el, target, prefix) {
+    if (REDUCED) { el.textContent = (prefix || '') + fmtFa(target); return; }
+    var dur = 1100, t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (prefix || '') + fmtFa(Math.round(target * e));
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
 
-        <section class="archive">
-            <h2 class="archive__label">آرشیو شماره‌ها</h2>
-            <ul class="archive__list" id="archive-list">
-                <li class="loading">در حال بارگذاری…</li>
-            </ul>
-        </section>
-    </main>
+  /* ── Dateline: today, Persian calendar (client-side) ── */
+  var brandDate = document.getElementById('brand-date');
+  if (brandDate) {
+    try {
+      brandDate.textContent = new Intl.DateTimeFormat('fa-IR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(new Date());
+      brandDate.parentElement.hidden = false;
+    } catch (err) { /* stays hidden */ }
+  }
 
-    <footer class="site-footer">
-        <p>دُردِ جام — مجله خبری هفتگی. © ۱۴۰۵–۱۴۰۶.</p>
-        <p style="margin-top: 0.5rem;">برای بازخورد و گزارش خطا: <a href="https://t.me/Durde_Jam" target="_blank" rel="noopener noreferrer">کانال تلگرام دُردِ جام</a></p>
-    </footer>
+  /* ── Stats count-up ── */
+  var statsRun = false;
+  function runStats() {
+    if (statsRun) return;
+    statsRun = true;
+    var nums = document.querySelectorAll('.stat__num[data-count]');
+    Array.prototype.forEach.call(nums, function (el) {
+      countUp(el, parseInt(el.getAttribute('data-count'), 10), el.getAttribute('data-prefix') || '');
+    });
+  }
+  var statIssues = document.getElementById('stat-issues');
+  function setIssuesCount(n) {
+    if (!statIssues) return;
+    if (statsRun) countUp(statIssues, n, '');
+    else { statIssues.setAttribute('data-count', n); statIssues.textContent = fmtFa(n); }
+  }
+  var statsEl = document.querySelector('.stats');
+  if ('IntersectionObserver' in window && statsEl) {
+    var so = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { runStats(); so.disconnect(); }
+    }, { threshold: .25 });
+    so.observe(statsEl);
+  } else { runStats(); }
 
-    <script>
-        // ─── Issue manifest loader ──────────────────────────────────
-        // The homepage reads issues.json and renders the latest + archive.
-        // To publish a new edition: add an entry to issues.json and push.
-        // No homepage rebuild required.
+  /* ── Nav shadow + back-to-top on scroll ── */
+  var nav = document.getElementById('site-nav');
+  var toTop = document.getElementById('to-top');
+  var scrollTicking = false;
+  window.addEventListener('scroll', function () {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      if (nav) nav.classList.toggle('is-scrolled', y > 8);
+      if (toTop) toTop.classList.toggle('is-visible', y > 600);
+      scrollTicking = false;
+    });
+  }, { passive: true });
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  });
 
-        (async function() {
-            'use strict';
+  /* ── Mobile drawer ── */
+  var burger = document.querySelector('.nav-burger');
+  var drawer = document.getElementById('nav-drawer');
+  if (burger && drawer) {
+    burger.addEventListener('click', function () {
+      var open = drawer.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+    });
+    Array.prototype.forEach.call(drawer.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () {
+        drawer.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
-            const LATEST_COUNT = 1; // show only the most recent as "latest"
+  /* ── Active section link in nav ── */
+  if ('IntersectionObserver' in window) {
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav__links a[href^="#"]'));
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var link = document.querySelector('.site-nav__links a[href="#' + e.target.id + '"]');
+        navLinks.forEach(function (x) { x.classList.remove('is-active'); });
+        if (link) link.classList.add('is-active');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['latest', 'archive', 'process', 'about'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) secObs.observe(s);
+    });
+  }
 
-            try {
-                const response = await fetch('/issues.json');
-                if (!response.ok) {
-                    throw new Error('HTTP ' + response.status);
-                }
-                const data = await response.json();
+  /* ── "/" focuses search ── */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/') return;
+    var t = document.activeElement && document.activeElement.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    var si = document.getElementById('search-input');
+    if (si) { e.preventDefault(); si.focus(); }
+  });
 
-                const issues = (data.issues || []).slice().sort(function(a, b) {
-                    return b.number - a.number;
-                });
+  function fetchIssues(cb) {
+    fetch('/issues.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) { cb((data.issues || []).slice().sort(function (a, b) { return b.number - a.number; }), false); })
+      .catch(function () { cb(FALLBACK.slice().sort(function (a, b) { return b.number - a.number; }), true); });
+  }
 
-                if (issues.length === 0) {
-                    document.getElementById('latest').innerHTML =
-                        '<div class="error">هنوز شماره‌ای منتشر نشده است.</div>';
-                    document.getElementById('archive-list').innerHTML =
-                        '<li class="loading">موردی یافت نشد.</li>';
-                    return;
-                }
+  fetchIssues(function (issues, isFallback) {
+    var latestBox = document.getElementById('latest-box');
+    var archiveList = document.getElementById('archive-list');
+    var archiveCount = document.getElementById('archive-count');
+    var ticker = document.getElementById('ticker');
+    var tickerMove = document.getElementById('ticker-move');
 
-                // ── Render latest ────────────────────────────────────
-                const latest = issues[0];
-                const latestHtml = buildLatestCard(latest);
-                document.getElementById('latest').innerHTML = latestHtml;
+    if (!issues.length) {
+      latestBox.innerHTML = '<div class="error">هنوز شماره‌ای منتشر نشده است.</div>';
+      archiveList.innerHTML = '<div class="card card--empty">موردی یافت نشد.</div>';
+      return;
+    }
 
-                // ── Render archive (everything except the latest) ────
-                const archive = issues.slice(LATEST_COUNT);
-                if (archive.length === 0) {
-                    document.getElementById('archive-list').innerHTML =
-                        '<li class="loading">شماره قدیمی‌تری موجود نیست.</li>';
-                } else {
-                    document.getElementById('archive-list').innerHTML =
-                        archive.map(buildArchiveItem).join('');
-                }
+    setIssuesCount(issues.length);
 
-            } catch (err) {
-                console.error('Failed to load issues.json:', err);
-                document.getElementById('latest').innerHTML =
-                    '<div class="error">بارگذاری شماره‌ها ناموفق بود. بعداً تلاش کنید.</div>';
-                document.getElementById('archive-list').innerHTML = '';
-            }
+    /* ── Ticker: recent headlines (duplicated for seamless loop) ── */
+    var recent = issues.slice(0, 10);
+    var tickerHtml = recent.map(function (i) {
+      return '<span><b>«' + toFa(i.number) + '»</b>' + esc(i.title) + '</span>';
+    }).join('<span style="opacity:.35">◆</span>');
+    tickerMove.innerHTML = tickerHtml + '<span style="opacity:.35">◆</span>' + tickerHtml + '<span style="opacity:.35">◆</span>';
+    ticker.hidden = false;
 
-            // ── Helpers ─────────────────────────────────────────────
-            function escapeHtml(text) {
-                if (!text) return '';
-                const div = document.createElement('div');
-                div.textContent = text;
-                return div.innerHTML;
-            }
+    /* ── Lead story: latest issue ── */
+    var latest = issues[0];
+    latestBox.innerHTML =
+      '<article class="latest reveal">' +
+        '<div class="latest__numwrap">' +
+          '<div class="latest__num">' + toFa(latest.number) + '</div>' +
+          '<div class="latest__numcap">شماره</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="latest__meta">' +
+            '<span class="latest__badge">آخرین شماره</span>' +
+            (latest.date_jalali ? '<span>' + esc(latest.date_jalali) + '</span>' : '') +
+            '<span>روزانه · شماره ' + toFa(latest.number) + '</span>' +
+          '</div>' +
+          '<h3 class="latest__title">' + esc(latest.title || latest.subtitle || '') + '</h3>' +
+          (latest.cover_summary && latest.cover_summary !== latest.title
+            ? '<p class="latest__summary">' + esc(latest.cover_summary) + '</p>' : '') +
+          '<div class="latest__actions">' +
+            (latest.url ? '<a href="' + esc(latest.url) + '" class="btn btn--primary">خواندن مجله <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></a>' : '') +
+            (latest.pdf_print ? '<a href="' + esc(latest.pdf_print) + '" class="btn btn--ghost">PDF چاپی</a>' : '') +
+            (latest.pdf_mobile ? '<a href="' + esc(latest.pdf_mobile) + '" class="btn btn--ghost">PDF موبایل</a>' : '') +
+          '</div>' +
+        '</div>' +
+      '</article>';
 
-            function buildLatestCard(issue) {
-                const actions = [];
-                if (issue.url) {
-                    actions.push(
-                        '<a href="' + escapeHtml(issue.url) + '" class="btn btn--primary">خواندن مجله</a>'
-                    );
-                }
-                if (issue.pdf_print) {
-                    actions.push(
-                        '<a href="' + escapeHtml(issue.pdf_print) + '" class="btn btn--secondary">PDF چاپی</a>'
-                    );
-                }
-                if (issue.pdf_mobile) {
-                    actions.push(
-                        '<a href="' + escapeHtml(issue.pdf_mobile) + '" class="btn btn--secondary">PDF موبایل</a>'
-                    );
-                }
+    /* ── Archive (all but the latest), with search ── */
+    var archive = issues.slice(1);
+    var searchInput = document.getElementById('search-input');
+    var allCards = archive.map(function (i, idx) {
+      var el = document.createElement('a');
+      el.className = 'card reveal';
+      el.href = i.url || '#';
+      el.dataset.search = ((i.title || '') + ' ' + toFa(i.number) + ' ' + (i.date_jalali || '')).toLowerCase();
+      el.style.transitionDelay = Math.min(idx * 45, 420) + 'ms';
+      el.innerHTML =
+        '<div class="card__num">' + toFa(i.number) + '</div>' +
+        '<div class="card__body">' +
+          (i.date_jalali ? '<div class="card__date">' + esc(i.date_jalali) + '</div>' : '') +
+          '<div class="card__title">' + esc(i.title || i.subtitle || ('شماره ' + toFa(i.number))) + '</div>' +
+        '</div>';
+      return el;
+    });
 
-                return '' +
-                    '<span class="latest__label">آخرین شماره</span>' +
-                    '<article class="latest__card">' +
-                        '<div class="latest__card-body">' +
-                            '<div class="latest__issue-number">شماره ' + escapeHtml(toPersianDigits(issue.number)) + '</div>' +
-                            '<h2 class="latest__title">' + escapeHtml(issue.title || issue.subtitle || '') + '</h2>' +
-                            (issue.cover_summary ?
-                                '<p class="latest__summary">' + escapeHtml(issue.cover_summary) + '</p>' : '') +
-                            '<div class="latest__meta">' +
-                                '<span class="latest__date">' + escapeHtml(issue.date_jalali || '') + '</span>' +
-                            '</div>' +
-                            '<div class="latest__actions">' + actions.join('') + '</div>' +
-                        '</div>' +
-                    '</article>';
-            }
+    function renderList(filter) {
+      var q = (filter || '').trim().toLowerCase();
+      var shown = 0;
+      allCards.forEach(function (c) {
+        var hit = !q || c.dataset.search.indexOf(q) !== -1;
+        c.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      archiveCount.textContent = q
+        ? 'نمایش ' + toFa(shown) + ' شماره از ' + toFa(allCards.length)
+        : toFa(allCards.length) + ' شماره، از ' + toFa(issues[issues.length - 1].number) + ' تا ' + toFa(archive.length ? archive[0].number : latest.number);
+      var empty = document.getElementById('archive-empty');
+      if (!shown && !empty) {
+        empty = document.createElement('div');
+        empty.className = 'card card--empty';
+        empty.id = 'archive-empty';
+        empty.textContent = 'چیزی با این عبارت پیدا نشد.';
+        archiveList.appendChild(empty);
+      } else if (shown && empty) {
+        empty.remove();
+      }
+    }
 
-            function buildArchiveItem(issue) {
-                const title = issue.title || issue.subtitle || ('شماره ' + issue.number);
-                const url = issue.url || '#';
-                return '' +
-                    '<li class="archive__item">' +
-                        '<div class="archive__item-number">شماره ' + escapeHtml(toPersianDigits(issue.number)) + '</div>' +
-                        '<h3 class="archive__item-title"><a href="' + escapeHtml(url) + '">' +
-                            escapeHtml(title) + '</a></h3>' +
-                        '<div class="archive__item-date">' + escapeHtml(issue.date_jalali || '') + '</div>' +
-                    '</li>';
-            }
+    allCards.forEach(function (c) { archiveList.appendChild(c); });
+    renderList('');
+    if (isFallback) archiveCount.textContent += ' · دادهٔ نهفته (issues.json در دسترس نبود)';
 
-            function toPersianDigits(n) {
-                const persian = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-                return String(n).replace(/\d/g, function(d) {
-                    return persian[parseInt(d, 10)];
-                });
-            }
-        })();
-    </script>
+    var t;
+    searchInput.addEventListener('input', function () {
+      clearTimeout(t);
+      var v = this.value;
+      t = setTimeout(function () { renderList(v); }, 120);
+    });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') this.blur();
+    });
+
+    /* ── Reveal on scroll (staggered, then hover-safe) ── */
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (el, idx) {
+      if (!el.style.transitionDelay) el.style.transitionDelay = (idx * 70) + 'ms';
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+            window.setTimeout(function () { e.target.style.transitionDelay = '0ms'; }, 900);
+          }
+        });
+      }, { threshold: .1, rootMargin: '0px 0px -4% 0px' });
+      document.querySelectorAll('.reveal:not(.is-in)').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+    }
+  });
+})();
+</script>
 </body>
 </html>
